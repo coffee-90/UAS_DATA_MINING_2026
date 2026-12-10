@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Transformer RAG</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h1>Dokumen Pengetahuan</h1>
+        <p class="subtitle">Unggah dokumen Anda atau gunakan dokumen bawaan.</p>
+      </div>
+
+      <label class="upload-zone" id="uploadZone" for="fileInput">
+        <input
+          type="file"
+          id="fileInput"
+          multiple
+          accept=".pdf,.md,.csv,.docx,.txt"
+          hidden
+        />
+        <span class="upload-title">+ Pilih atau Tarik File ke Sini</span>
+        <span class="upload-hint">PDF, MD, CSV, DOCX, TXT (maks. 10 MB)</span>
+      </label>
+
+      <div id="uploadStatus" class="status-banner hidden" role="status"></div>
+
+      <div class="doc-section">
+        <div class="doc-section-header">
+          <span>Dokumen Aktif</span>
+          <span id="docCount" class="badge">0</span>
+        </div>
+        <ul id="docList" class="doc-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="healthIndicator" class="health-indicator">Memeriksa server...</div>
+        <button id="resetChatBtn" class="btn-secondary" type="button">
+          Mulai Percakapan Baru
+        </button>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <button id="toggleSidebarBtn" class="btn-icon" type="button" aria-label="Buka daftar dokumen">
+          ☰
+        </button>
+        <div>
+          <h2>Asisten Tanya-Jawab Dokumen</h2>
+          <p class="header-desc">Didukung Transformer Embedding &amp; Cosine Similarity</p>
+        </div>
+      </header>
+
+      <section id="chatMessages" class="chat-messages">
+        <div id="emptyState" class="empty-state">
+          <h3>Halo! Ada yang ingin ditanyakan dari dokumen?</h3>
+          <p>
+            Anda bisa langsung bertanya berdasarkan dokumen bawaan, atau mengunggah
+            file PDF, Markdown, CSV, dan DOCX Anda sendiri di panel sebelah kiri.
+          </p>
+          <div class="sample-questions">
+            <button type="button" class="sample-chip">Apa itu Data Mining?</button>
+            <button type="button" class="sample-chip">Bagaimana cara kerja chatbot RAG?</button>
+            <button type="button" class="sample-chip">Format dokumen apa saja yang didukung?</button>
+          </div>
+        </div>
+      </section>
+
+      <form id="chatForm" class="chat-input-bar">
+        <textarea
+          id="questionInput"
+          rows="1"
+          placeholder="Tulis pertanyaan Anda di sini..."
+          required
+        ></textarea>
+        <button id="sendBtn" class="btn-primary" type="submit">Kirim</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
