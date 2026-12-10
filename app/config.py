@@ -27,7 +27,7 @@ def get_settings() -> Settings:
     """Load .env (if present) and return typed application settings."""
     load_dotenv(BASE_DIR / ".env")
     provider = os.getenv("LLM_PROVIDER", "gemini").strip().lower() or "gemini"
-    default_model = "gemini-2.5-flash" if provider == "gemini" else "llama-3.3-70b-versatile"
+    default_model = "gemini-3.5-flash-lite" if provider == "gemini" else "llama-3.3-70b-versatile"
     return Settings(
         llm_provider=provider,
         llm_api_key=os.getenv("LLM_API_KEY", "").strip(),

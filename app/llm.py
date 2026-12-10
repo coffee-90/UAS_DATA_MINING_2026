@@ -7,7 +7,9 @@ SYSTEM_PROMPT = (
     "Jawablah pertanyaan pengguna HANYA berdasarkan potongan konteks dokumen yang diberikan. "
     "Jika konteks tidak cukup untuk menjawab pertanyaan, katakan dengan jujur bahwa informasi "
     "tersebut tidak ditemukan di dokumen yang tersedia, tanpa mengarang atau berspekulasi. "
-    "Gunakan bahasa yang sama dengan pertanyaan pengguna (umumnya bahasa Indonesia)."
+    "Gunakan bahasa yang sama dengan pertanyaan pengguna (umumnya bahasa Indonesia). "
+    "Langsung jawab tanpa sapaan pembuka seperti 'Halo!' dan sertakan semua detail penting "
+    "dari konteks (mis. jam mulai dan jam selesai)."
 )
 
 
@@ -17,6 +19,17 @@ class LLMConfigError(Exception):
 
 class LLMRequestError(Exception):
     """Raised when the upstream LLM API fails or returns an unexpected response."""
+
+
+def _raise_for_status(resp: httpx.Response, provider: str) -> None:
+    """Raise LLMRequestError with status and API message only (never the URL/key)."""
+    if resp.status_code < 400:
+        return
+    try:
+        detail = resp.json()["error"]["message"]
+    except (KeyError, TypeError, ValueError):
+        detail = resp.reason_phrase
+    raise LLMRequestError(f"{provider} API error {resp.status_code}: {detail}")
 
 
 class LLMClient:
@@ -58,8 +71,9 @@ class LLMClient:
     ) -> str:
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{self.model}:generateContent?key={self.api_key}"
+            f"{self.model}:generateContent"
         )
+        headers = {"x-goog-api-key": self.api_key}
         system_parts = [m["content"] for m in messages if m["role"] == "system"]
         contents = [
             {
@@ -77,12 +91,15 @@ class LLMClient:
             payload["systemInstruction"] = {"parts": [{"text": "\n\n".join(system_parts)}]}
 
         try:
-            resp = await client.post(url, json=payload)
-            resp.raise_for_status()
-            data = resp.json()
-            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except Exception as exc:
-            raise LLMRequestError(f"Gagal memanggil Gemini API: {exc}") from exc
+            resp = await client.post(url, headers=headers, json=payload)
+        except httpx.HTTPError as exc:
+            raise LLMRequestError(f"Gagal terhubung ke Gemini API ({type(exc).__name__}).") from None
+        _raise_for_status(resp, "Gemini")
+        try:
+            parts = resp.json()["candidates"][0]["content"]["parts"]
+            return "".join(p.get("text", "") for p in parts).strip()
+        except (KeyError, IndexError, ValueError):
+            raise LLMRequestError("Gemini API mengembalikan respons tanpa jawaban.") from None
 
     async def _call_groq(
         self,
@@ -99,11 +116,13 @@ class LLMClient:
         }
         try:
             resp = await client.post(url, headers=headers, json=payload)
-            resp.raise_for_status()
-            data = resp.json()
-            return data["choices"][0]["message"]["content"].strip()
-        except Exception as exc:
-            raise LLMRequestError(f"Gagal memanggil Groq API: {exc}") from exc
+        except httpx.HTTPError as exc:
+            raise LLMRequestError(f"Gagal terhubung ke Groq API ({type(exc).__name__}).") from None
+        _raise_for_status(resp, "Groq")
+        try:
+            return resp.json()["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError, ValueError):
+            raise LLMRequestError("Groq API mengembalikan respons tanpa jawaban.") from None
 
     async def rewrite_query(self, question: str, history: list[dict[str, str]]) -> str:
         """Condense a follow-up question into a standalone search query using recent history."""
