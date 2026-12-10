@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import os
 from pathlib import Path
 
@@ -12,7 +12,7 @@ class Settings:
     """Application configuration loaded from environment variables."""
 
     llm_provider: str
-    llm_api_key: str
+    llm_api_key: str = field(repr=False)
     llm_model: str
     embedding_model: str
     max_upload_mb: int
@@ -34,7 +34,7 @@ def get_settings() -> Settings:
         llm_model=os.getenv("LLM_MODEL", default_model).strip() or default_model,
         embedding_model=os.getenv("EMBEDDING_MODEL", "paraphrase-multilingual-MiniLM-L12-v2").strip(),
         max_upload_mb=int(os.getenv("MAX_UPLOAD_MB", "10")),
-        similarity_threshold=float(os.getenv("SIMILARITY_THRESHOLD", "0.25")),
+        similarity_threshold=float(os.getenv("SIMILARITY_THRESHOLD", "0.2")),
         top_k=int(os.getenv("TOP_K", "4")),
         max_history_turns=int(os.getenv("MAX_HISTORY_TURNS", "6")),
         session_ttl_seconds=int(os.getenv("SESSION_TTL_SECONDS", "3600")),
