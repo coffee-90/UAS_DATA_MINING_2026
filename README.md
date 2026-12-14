@@ -66,19 +66,19 @@ flowchart LR
 
 ## Hasil Evaluasi Kuantitatif & Analisis Ablasi (20 Q&A)
 
-Dataset uji `evaluation/qa_dataset.json`: 10 *single-hop*, 5 *multi-hop*, 5 *out-of-domain* (`top_k = 4`, `SIMILARITY_THRESHOLD = 0.2`, model embedding `paraphrase-multilingual-MiniLM-L12-v2`, generator `gemini-3.5-flash-lite`).
+Dataset uji `evaluation/qa_dataset.json`: 10 *single-hop*, 5 *multi-hop*, 5 *out-of-domain* (`top_k = 4`, `SIMILARITY_THRESHOLD = 0.45`, model embedding `paraphrase-multilingual-MiniLM-L12-v2`, generator `gemini-3.5-flash-lite`, `error_count = 0`).
 
 | Konfigurasi | Recall@4 | Recall Single-Hop | Recall Multi-Hop | Context Precision | Faithfulness | Answer Relevance | OOD Refusal | Citation Rate |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `baseline_no_rag` (Tanpa RAG) | - | - | - | - | 45.0% | 33.8% | 0.0% | 0.0% |
-| `rag_fixed_dense` | 90.0% | 100.0% | 70.0% | 81.7% | 95.0% | 77.0% | 80.0% | 100.0% |
-| `rag_recursive_dense` | **96.7%** | **100.0%** | **90.0%** | 91.7% | 90.0% | 81.3% | **100.0%** | 86.7% |
-| `rag_recursive_hybrid` (BM25+FAISS) | 90.0% | **100.0%** | 70.0% | **93.3%** | **100.0%** | **91.0%** | **100.0%** | **100.0%** |
+| `rag_fixed_dense` | 90.0% | 100.0% | 70.0% | 81.7% | 95.0% | 82.0% | **100.0%** | **100.0%** |
+| `rag_recursive_dense` | **96.7%** | **100.0%** | **90.0%** | 91.7% | **100.0%** | **91.3%** | **100.0%** | **100.0%** |
+| `rag_recursive_hybrid` (BM25+FAISS) | 90.0% | **100.0%** | 70.0% | **93.3%** | **100.0%** | 91.0% | **100.0%** | **100.0%** |
 
 **Temuan Utama:**
-1. **RAG vs Baseline LLM:** Penambahan RAG meningkatkan *Faithfulness* dari 45.0% menjadi hingga **100.0%**, *Answer Relevance* dari 33.8% menjadi **91.0%**, dan *Out-of-Domain Refusal* dari 0.0% menjadi **100.0%**.
-2. **Recursive vs Fixed-Size Chunking:** *Recursive Chunking* menjaga keutuhan batas paragraf/kalimat sehingga *Recall Multi-Hop* naik signifikan dari 70.0% menjadi **90.0%** dan *Context Precision* naik dari 81.7% menjadi **91.7%**.
-3. **Hybrid Search (BM25 + Dense) vs Dense Only:** Kombinasi BM25 + FAISS mencapai *Context Precision* (**93.3%**), *Faithfulness* (**100.0%**), *Answer Relevance* (**91.0%**), dan *Citation Rate* (**100.0%**) tertinggi, dengan trade-off kecil pada *Recall Multi-Hop* (70.0%) ketika istilah leksikal pada satu dokumen sangat dominan.
+1. **RAG vs Baseline LLM:** Penambahan RAG meningkatkan *Faithfulness* dari 45.0% menjadi **100.0%**, *Answer Relevance* dari 33.8% menjadi **91.3%**, *Citation Rate* dari 0.0% menjadi **100.0%**, dan *Out-of-Domain Refusal* dari 0.0% menjadi **100.0%** (seluruh 5 pertanyaan jebakan ditolak langsung di gerbang threshold `0.45` tanpa memanggil LLM).
+2. **Recursive vs Fixed-Size Chunking:** *Recursive Chunking* menjaga keutuhan batas paragraf/kalimat sehingga *Recall Multi-Hop* naik dari 70.0% menjadi **90.0%**, *Context Precision* naik dari 81.7% menjadi **91.7%**, dan *Answer Relevance* naik dari 82.0% menjadi **91.3%**.
+3. **Hybrid Search (BM25 + Dense) vs Dense Only:** Kombinasi BM25 + FAISS meraih *Context Precision* tertinggi (**93.3%**) dengan *Faithfulness* **100.0%** dan *Answer Relevance* **91.0%**, dengan trade-off kecil pada *Recall Multi-Hop* (70.0%) ketika istilah leksikal pada satu dokumen sangat dominan.
 
 ## Struktur Proyek
 

@@ -32,6 +32,16 @@ JUDGE_SYSTEM_PROMPT = (
 )
 
 _JSON_BLOCK_RE = re.compile(r"\{[^{}]*\}", re.DOTALL)
+_RETRY_HINT_RE = re.compile(r"retry in\s+(\d+(?:\.\d+)?)s", re.IGNORECASE)
+_BACKOFF_SECONDS = (5.0, 15.0, 35.0, 60.0)
+
+
+def _parse_retry_delay(error_msg: str, attempt: int) -> float:
+    """Parse upstream retry delay hint or fall back to exponential backoff."""
+    match = _RETRY_HINT_RE.search(error_msg)
+    if match:
+        return round(float(match.group(1)) + 1.0, 2)
+    return _BACKOFF_SECONDS[min(attempt, len(_BACKOFF_SECONDS) - 1)]
 
 
 class LLMConfigError(Exception):
@@ -85,7 +95,7 @@ class LLMClient:
                 "LLM_API_KEY belum diatur di file .env. Silakan isi API key Gemini atau Groq."
             )
 
-        max_attempts = 4
+        max_attempts = 5
         for attempt in range(max_attempts):
             async with httpx.AsyncClient(timeout=45.0, transport=self._transport) as client:
                 try:
@@ -98,7 +108,7 @@ class LLMClient:
                     )
                 except LLMRequestError as exc:
                     if "error 429" in str(exc) and attempt < max_attempts - 1:
-                        await asyncio.sleep(2.0 * (attempt + 1))
+                        await asyncio.sleep(_parse_retry_delay(str(exc), attempt))
                         continue
                     raise
         raise LLMRequestError("Melebihi batas percobaan pemanggilan LLM.")

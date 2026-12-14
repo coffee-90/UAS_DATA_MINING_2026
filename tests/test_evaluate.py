@@ -44,3 +44,10 @@ def test_qa_dataset_meets_uas_s2_requirements():
             assert len(item["expected_sources"]) >= 1
             for src in item["expected_sources"]:
                 assert src in existing, f"Missing source: {src}"
+
+
+def test_error_answer_detection():
+    from evaluate import is_error_answer
+
+    assert is_error_answer("[LLM Error: Gemini API error 429]") is True
+    assert is_error_answer("ISO 27001 adalah standar keamanan.") is False

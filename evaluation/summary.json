@@ -4,10 +4,11 @@
   "llm_provider": "gemini",
   "llm_model": "gemini-3.5-flash-lite",
   "top_k": 4,
-  "similarity_threshold": 0.2,
+  "similarity_threshold": 0.45,
   "configs": {
     "baseline_no_rag": {
       "total_questions": 20,
+      "error_count": 0,
       "recall_at_k": null,
       "recall_single_hop": null,
       "recall_multi_hop": null,
@@ -19,28 +20,31 @@
     },
     "rag_fixed_dense": {
       "total_questions": 20,
+      "error_count": 0,
       "recall_at_k": 0.9,
       "recall_single_hop": 1.0,
       "recall_multi_hop": 0.7,
       "context_precision": 0.8167,
       "faithfulness": 0.95,
-      "answer_relevance": 0.77,
-      "ood_accuracy": 0.8,
+      "answer_relevance": 0.82,
+      "ood_accuracy": 1.0,
       "citation_rate": 1.0
     },
     "rag_recursive_dense": {
       "total_questions": 20,
+      "error_count": 0,
       "recall_at_k": 0.9667,
       "recall_single_hop": 1.0,
       "recall_multi_hop": 0.9,
       "context_precision": 0.9167,
-      "faithfulness": 0.9,
-      "answer_relevance": 0.8125,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.9125,
       "ood_accuracy": 1.0,
-      "citation_rate": 0.8667
+      "citation_rate": 1.0
     },
     "rag_recursive_hybrid": {
       "total_questions": 20,
+      "error_count": 0,
       "recall_at_k": 0.9,
       "recall_single_hop": 1.0,
       "recall_multi_hop": 0.7,

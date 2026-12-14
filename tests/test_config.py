@@ -8,6 +8,6 @@ def test_default_settings(monkeypatch):
     assert settings.llm_provider == "gemini"
     assert settings.embedding_model == "paraphrase-multilingual-MiniLM-L12-v2"
     assert settings.max_upload_mb == 10
-    assert settings.similarity_threshold == 0.2
+    assert settings.similarity_threshold == 0.45
     assert settings.top_k == 4
     assert settings.max_history_turns == 6

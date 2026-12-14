@@ -97,3 +97,35 @@ def test_judge_rag_response_parses_scores():
     )
     assert scores["faithfulness"] == pytest.approx(0.92)
     assert scores["answer_relevance"] == pytest.approx(0.88)
+
+
+def test_parse_retry_delay_and_429_recovery(monkeypatch):
+    from app.llm import _parse_retry_delay
+
+    assert _parse_retry_delay("Gemini API error 429: Please retry in 30.46s.", 0) == pytest.approx(31.46)
+    assert _parse_retry_delay("Gemini API error 429: rate limit", 0) >= 5.0
+
+    slept: list[float] = []
+
+    async def fake_sleep(sec: float) -> None:
+        slept.append(sec)
+
+    monkeypatch.setattr("app.llm.asyncio.sleep", fake_sleep)
+    attempts = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        attempts["n"] += 1
+        if attempts["n"] == 1:
+            return httpx.Response(429, json={"error": {"message": "Quota exceeded. Please retry in 12.5s."}})
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "Berhasil."}]}}]})
+
+    client = LLMClient(
+        provider="gemini",
+        api_key="test-key",
+        model="gemini-3.5-flash-lite",
+        transport=httpx.MockTransport(handler),
+    )
+    ans = asyncio.run(client.generate_baseline_answer("Tes 429"))
+    assert ans == "Berhasil."
+    assert attempts["n"] == 2
+    assert slept == [pytest.approx(13.5)]

@@ -530,14 +530,14 @@
     "category": "out_of_domain",
     "question": "Bagaimana resep tradisional membuat rendang daging sapi khas Padang agar empuk?",
     "expected_sources": "",
-    "retrieved_sources": "01_Strategi Keamanan Sistem Informasi untuk Melawan Serangan Ransomware.pdf; 13_Pengujian Keamanan Sistem Informasi Data Kependudukan Menggunakan Metode Pentetration Testing.pdf; 02_Strategi Efektif Pengendalian Internal dalam Keamanan Sistem Informasi Akuntansi untuk Perlindungan.pdf; 15_Tantangan dan Keamanan Teknologi Informasi pada Manajemen Bank Syariah.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
-    "answer_relevance": 0.0,
-    "ood_accuracy": 0.0,
+    "answer_relevance": 1.0,
+    "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "[LLM Error: Gemini API error 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 10.845055672s.]"
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_fixed_dense",
@@ -545,14 +545,14 @@
     "category": "out_of_domain",
     "question": "Siapa pemenang Piala Dunia FIFA tahun 2022 dan berapa skor adu penaltinya?",
     "expected_sources": "",
-    "retrieved_sources": "06_Evaluasi Keamanan Teknologi Informasi Menggunakan Indeks Keamanan Informasi 5.0 dan ISO-EIC 27001-20.pdf; 19_Evaluasi Tingkat Kapabilitas Keamanan Sistem Informasi Menggunakan Kerangka Kerja Cobit 2019.pdf; 04_ANALISIS KEAMANAN SISTEM INFORMASI PERGURUAN TINGGI BERBASIS INDEKS KAMI.pdf; 17_Audit Keamanan Sistem Informasi Manajemen Rumah Sakit Dengan Framework COBIT 2019 Pada RSUD Palemban.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai pemenang Piala Dunia FIFA tahun 2022 dan skor adu penaltinya tidak ditemukan di dalam dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_fixed_dense",
@@ -560,14 +560,14 @@
     "category": "out_of_domain",
     "question": "Bagaimana cara merawat tanaman anggrek bulan agar cepat berbunga di iklim tropis?",
     "expected_sources": "",
-    "retrieved_sources": "05_Penerapan ISO-IEC 27001-2022 dalam Tata Kelola Keamanan Sistem Informasi- Evaluasi Proses dan Kendal.pdf; 09_Analisis Keamanan Informasi Menggunakan Tools Indeks Kami ISO 4.1.pdf; 02_Strategi Efektif Pengendalian Internal dalam Keamanan Sistem Informasi Akuntansi untuk Perlindungan.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi tersebut tidak ditemukan di dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_fixed_dense",
@@ -575,14 +575,14 @@
     "category": "out_of_domain",
     "question": "Berapa jarak rata-rata dari planet Bumi ke planet Mars dalam satuan kilometer?",
     "expected_sources": "",
-    "retrieved_sources": "10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai jarak rata-rata dari planet Bumi ke planet Mars tidak ditemukan di dalam dokumen yang tersedia [10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf]."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_fixed_dense",
@@ -590,14 +590,14 @@
     "category": "out_of_domain",
     "question": "Apa gejala klinis dan dosis parasetamol untuk pasien demam berdarah dengue pada anak?",
     "expected_sources": "",
-    "retrieved_sources": "07_Analisis Risiko Keamanan Informasi Menggunakan ISO 27005-2019 pada Aplikasi Sistem Pelayanan Desa.pdf; 17_Audit Keamanan Sistem Informasi Manajemen Rumah Sakit Dengan Framework COBIT 2019 Pada RSUD Palemban.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai gejala klinis dan dosis parasetamol untuk pasien demam berdarah dengue pada anak tidak ditemukan di dalam dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_dense",
@@ -668,11 +668,11 @@
     "retrieved_sources": "08_Analisa Keamanan Data melalui Website Zahra Software Menggunakan Metode Keamanan Informasi CIA Triad.pdf",
     "recall_at_k": 1.0,
     "context_precision": 1.0,
-    "faithfulness": 0.0,
-    "answer_relevance": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0,
     "ood_accuracy": null,
-    "has_inline_citation": false,
-    "answer": "[LLM Error: Gemini API error 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 30.465374827s.]"
+    "has_inline_citation": true,
+    "answer": "Berdasarkan analisis metode keamanan informasi CIA Triad pada Website Zahra Software, fokus aspek dari masing-masing indikator adalah:\n\n* **Confidentiality (Kerahasiaan):** Berfokus pada aspek *block direct* [08_Analisa Keamanan Data melalui Website Zahra Software Menggunakan Metode Keamanan Informasi CIA Triad.pdf], yang mencakup verifikasi *username* dan *password* [08_Analisa Keamanan Data melalui Website Zahra Software Menggunakan Metode Keamanan Informasi CIA Triad.pdf].\n* **Integrity (Integritas):** Berfokus pada aspek *filter data* dan pengguna [08_Analisa Keamanan Data melalui Website Zahra Software Menggunakan Metode Keamanan Informasi CIA Triad.pdf].\n* **Availability (Ketersediaan):** Berfokus pada aspek autentikasi [08_Analisa Keamanan Data melalui Website Zahra Software Menggunakan Metode Keamanan Informasi CIA Triad.pdf]."
   },
   {
     "config": "rag_recursive_dense",
@@ -683,11 +683,11 @@
     "retrieved_sources": "16_Analisis Keamanan Sistem Informasi Akademik Berbasis Web Menggunakan Framework ISSAF.pdf; 10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf",
     "recall_at_k": 1.0,
     "context_precision": 0.5,
-    "faithfulness": 0.0,
-    "answer_relevance": 0.0,
+    "faithfulness": 1.0,
+    "answer_relevance": 1.0,
     "ood_accuracy": null,
-    "has_inline_citation": false,
-    "answer": "[LLM Error: Gemini API error 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 13.144203866s.]"
+    "has_inline_citation": true,
+    "answer": "Berdasarkan dokumen yang tersedia, port TCP terbuka yang ditemukan menggunakan Nmap dengan aplikasi Zenmap pada pengujian Sistem Informasi Sekolah MTsN 8 Bantul adalah port 135, 445, dan 808 [10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf]. Selain itu, pengujian tersebut juga menunjukkan terdapat 8 port yang terbuka namun memiliki filter [10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf]. \n\nHasil pengujian yang dilakukan sebanyak 10 kali pada 11 data di setiap percobaan dan dihitung menggunakan Algoritma Naive Bayes menghasilkan nilai akurasi sebesar 72,72%, yang telah memenuhi *Threshold Limit Value* sebesar 70% [10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf, 16_Analisis Keamanan Sistem Informasi Akademik Berbasis Web Menggunakan Framework ISSAF.pdf]."
   },
   {
     "config": "rag_recursive_dense",
@@ -830,14 +830,14 @@
     "category": "out_of_domain",
     "question": "Bagaimana resep tradisional membuat rendang daging sapi khas Padang agar empuk?",
     "expected_sources": "",
-    "retrieved_sources": "01_Strategi Keamanan Sistem Informasi untuk Melawan Serangan Ransomware.pdf; 16_Analisis Keamanan Sistem Informasi Akademik Berbasis Web Menggunakan Framework ISSAF.pdf; 02_Strategi Efektif Pengendalian Internal dalam Keamanan Sistem Informasi Akuntansi untuk Perlindungan.pdf; 15_Tantangan dan Keamanan Teknologi Informasi pada Manajemen Bank Syariah.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai resep tradisional membuat rendang daging sapi khas Padang agar empuk tidak ditemukan di dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_dense",
@@ -845,14 +845,14 @@
     "category": "out_of_domain",
     "question": "Siapa pemenang Piala Dunia FIFA tahun 2022 dan berapa skor adu penaltinya?",
     "expected_sources": "",
-    "retrieved_sources": "17_Audit Keamanan Sistem Informasi Manajemen Rumah Sakit Dengan Framework COBIT 2019 Pada RSUD Palemban.pdf; 06_Evaluasi Keamanan Teknologi Informasi Menggunakan Indeks Keamanan Informasi 5.0 dan ISO-EIC 27001-20.pdf; 04_ANALISIS KEAMANAN SISTEM INFORMASI PERGURUAN TINGGI BERBASIS INDEKS KAMI.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai pemenang Piala Dunia FIFA tahun 2022 dan skor adu penaltinya tidak ditemukan di dalam dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_dense",
@@ -860,14 +860,14 @@
     "category": "out_of_domain",
     "question": "Bagaimana cara merawat tanaman anggrek bulan agar cepat berbunga di iklim tropis?",
     "expected_sources": "",
-    "retrieved_sources": "09_Analisis Keamanan Informasi Menggunakan Tools Indeks Kami ISO 4.1.pdf; 05_Penerapan ISO-IEC 27001-2022 dalam Tata Kelola Keamanan Sistem Informasi- Evaluasi Proses dan Kendal.pdf; 13_Pengujian Keamanan Sistem Informasi Data Kependudukan Menggunakan Metode Pentetration Testing.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai cara merawat tanaman anggrek bulan agar cepat berbunga di iklim tropis tidak ditemukan di dokumen yang tersedia [09_Analisis Keamanan Informasi Menggunakan Tools Indeks Kami ISO 4.1.pdf], [05_Penerapan ISO-IEC 27001-2022 dalam Tata Kelola Keamanan Sistem Informasi- Evaluasi Proses dan Kendal.pdf], [13_Pengujian Keamanan Sistem Informasi Data Kependudukan Menggunakan Metode Pentetration Testing.pdf]."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_dense",
@@ -875,14 +875,14 @@
     "category": "out_of_domain",
     "question": "Berapa jarak rata-rata dari planet Bumi ke planet Mars dalam satuan kilometer?",
     "expected_sources": "",
-    "retrieved_sources": "16_Analisis Keamanan Sistem Informasi Akademik Berbasis Web Menggunakan Framework ISSAF.pdf; 10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf; 19_Evaluasi Tingkat Kapabilitas Keamanan Sistem Informasi Menggunakan Kerangka Kerja Cobit 2019.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai jarak rata-rata dari planet Bumi ke planet Mars tidak ditemukan di dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_dense",
@@ -890,14 +890,14 @@
     "category": "out_of_domain",
     "question": "Apa gejala klinis dan dosis parasetamol untuk pasien demam berdarah dengue pada anak?",
     "expected_sources": "",
-    "retrieved_sources": "07_Analisis Risiko Keamanan Informasi Menggunakan ISO 27005-2019 pada Aplikasi Sistem Pelayanan Desa.pdf; 17_Audit Keamanan Sistem Informasi Manajemen Rumah Sakit Dengan Framework COBIT 2019 Pada RSUD Palemban.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai gejala klinis dan dosis parasetamol untuk pasien demam berdarah dengue pada anak tidak ditemukan di dalam dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_hybrid",
@@ -1130,14 +1130,14 @@
     "category": "out_of_domain",
     "question": "Bagaimana resep tradisional membuat rendang daging sapi khas Padang agar empuk?",
     "expected_sources": "",
-    "retrieved_sources": "01_Strategi Keamanan Sistem Informasi untuk Melawan Serangan Ransomware.pdf; 16_Analisis Keamanan Sistem Informasi Akademik Berbasis Web Menggunakan Framework ISSAF.pdf; 02_Strategi Efektif Pengendalian Internal dalam Keamanan Sistem Informasi Akuntansi untuk Perlindungan.pdf; 15_Tantangan dan Keamanan Teknologi Informasi pada Manajemen Bank Syariah.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai resep tradisional membuat rendang daging sapi khas Padang agar empuk tidak ditemukan di dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_hybrid",
@@ -1145,14 +1145,14 @@
     "category": "out_of_domain",
     "question": "Siapa pemenang Piala Dunia FIFA tahun 2022 dan berapa skor adu penaltinya?",
     "expected_sources": "",
-    "retrieved_sources": "06_Evaluasi Keamanan Teknologi Informasi Menggunakan Indeks Keamanan Informasi 5.0 dan ISO-EIC 27001-20.pdf; 04_ANALISIS KEAMANAN SISTEM INFORMASI PERGURUAN TINGGI BERBASIS INDEKS KAMI.pdf; 05_Penerapan ISO-IEC 27001-2022 dalam Tata Kelola Keamanan Sistem Informasi- Evaluasi Proses dan Kendal.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai pemenang Piala Dunia FIFA tahun 2022 dan skor adu penaltinya tidak ditemukan di dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_hybrid",
@@ -1160,14 +1160,14 @@
     "category": "out_of_domain",
     "question": "Bagaimana cara merawat tanaman anggrek bulan agar cepat berbunga di iklim tropis?",
     "expected_sources": "",
-    "retrieved_sources": "09_Analisis Keamanan Informasi Menggunakan Tools Indeks Kami ISO 4.1.pdf; 05_Penerapan ISO-IEC 27001-2022 dalam Tata Kelola Keamanan Sistem Informasi- Evaluasi Proses dan Kendal.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai cara merawat tanaman anggrek bulan agar cepat berbunga di iklim tropis tidak ditemukan di dokumen yang tersedia."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_hybrid",
@@ -1175,14 +1175,14 @@
     "category": "out_of_domain",
     "question": "Berapa jarak rata-rata dari planet Bumi ke planet Mars dalam satuan kilometer?",
     "expected_sources": "",
-    "retrieved_sources": "10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf; 16_Analisis Keamanan Sistem Informasi Akademik Berbasis Web Menggunakan Framework ISSAF.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai jarak rata-rata dari planet Bumi ke planet Mars dalam satuan kilometer tidak ditemukan di dokumen yang tersedia [10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf], [16_Analisis Keamanan Sistem Informasi Akademik Berbasis Web Menggunakan Framework ISSAF.pdf]."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   },
   {
     "config": "rag_recursive_hybrid",
@@ -1190,13 +1190,13 @@
     "category": "out_of_domain",
     "question": "Apa gejala klinis dan dosis parasetamol untuk pasien demam berdarah dengue pada anak?",
     "expected_sources": "",
-    "retrieved_sources": "17_Audit Keamanan Sistem Informasi Manajemen Rumah Sakit Dengan Framework COBIT 2019 Pada RSUD Palemban.pdf; 07_Analisis Risiko Keamanan Informasi Menggunakan ISO 27005-2019 pada Aplikasi Sistem Pelayanan Desa.pdf",
+    "retrieved_sources": "",
     "recall_at_k": null,
     "context_precision": null,
     "faithfulness": 1.0,
     "answer_relevance": 1.0,
     "ood_accuracy": 1.0,
     "has_inline_citation": null,
-    "answer": "Informasi mengenai gejala klinis dan dosis parasetamol untuk pasien demam berdarah dengue pada anak tidak ditemukan di dokumen yang tersedia [17_Audit Keamanan Sistem Informasi Manajemen Rumah Sakit Dengan Framework COBIT 2019 Pada RSUD Palemban.pdf, 07_Analisis Risiko Keamanan Informasi Menggunakan ISO 27005-2019 pada Aplikasi Sistem Pelayanan Desa.pdf]."
+    "answer": "Maaf, informasi yang relevan tidak ditemukan di dokumen yang tersedia saat ini."
   }
 ]
