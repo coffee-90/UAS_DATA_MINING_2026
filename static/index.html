@@ -3,15 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chatbot Transformer RAG</title>
+  <title>Dashboard Chatbot Transformer RAG — Keamanan Informasi</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <h1>Dokumen Pengetahuan</h1>
-        <p class="subtitle">Unggah dokumen Anda atau gunakan dokumen bawaan.</p>
+        <h1>Corpus &amp; Pipeline RAG</h1>
+        <p class="subtitle">Domain: Jurnal Keamanan Informasi + Upload Mandiri</p>
+      </div>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <span class="stat-label">Dokumen</span>
+          <strong id="statDocs">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Kata</span>
+          <strong id="statWords">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Chunks</span>
+          <strong id="statChunks">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Vector DB</span>
+          <strong id="statDb">FAISS</strong>
+        </div>
+      </div>
+
+      <div class="controls-card">
+        <label class="control-row">
+          <span>Strategi Chunking</span>
+          <select id="strategySelect">
+            <option value="recursive" selected>Recursive (Paragraf/Kalimat)</option>
+            <option value="fixed">Fixed-Size (Sliding Window)</option>
+          </select>
+        </label>
+        <label class="control-row">
+          <span>Mode Retrieval</span>
+          <select id="retrievalSelect">
+            <option value="hybrid" selected>Hybrid (BM25 + FAISS Dense)</option>
+            <option value="dense">Dense Only (FAISS Cosine)</option>
+          </select>
+        </label>
       </div>
 
       <label class="upload-zone" id="uploadZone" for="fileInput">
@@ -22,11 +58,16 @@
           accept=".pdf,.md,.csv,.docx,.txt"
           hidden
         />
-        <span class="upload-title">+ Pilih atau Tarik File ke Sini</span>
+        <span class="upload-title">+ Upload Jurnal / Dokumen</span>
         <span class="upload-hint">PDF, MD, CSV, DOCX, TXT (maks. 10 MB)</span>
       </label>
 
       <div id="uploadStatus" class="status-banner hidden" role="status"></div>
+
+      <details class="eval-panel hidden" id="evalPanel">
+        <summary>Hasil Evaluasi &amp; Ablasi (20 Q&amp;A)</summary>
+        <div id="evalSummaryBody" class="eval-body"></div>
+      </details>
 
       <div class="doc-section">
         <div class="doc-section-header">
@@ -50,22 +91,22 @@
           ☰
         </button>
         <div>
-          <h2>Asisten Tanya-Jawab Dokumen</h2>
-          <p class="header-desc">Didukung Transformer Embedding &amp; Cosine Similarity</p>
+          <h2>Chatbot Layanan Informasi Analisis Jurnal Penelitian</h2>
+          <p class="header-desc">Transformer Embedding (MiniLM) • Vector DB FAISS • Hybrid BM25 • Multi-Turn</p>
         </div>
       </header>
 
       <section id="chatMessages" class="chat-messages">
         <div id="emptyState" class="empty-state">
-          <h3>Halo! Ada yang ingin ditanyakan dari dokumen?</h3>
+          <h3>Halo! Tanyakan apa saja tentang Jurnal Keamanan Informasi</h3>
           <p>
-            Anda bisa langsung bertanya berdasarkan dokumen bawaan, atau mengunggah
-            file PDF, Markdown, CSV, dan DOCX Anda sendiri di panel sebelah kiri.
+            Jawaban dihasilkan berdasarkan dokumen jurnal yang diindeks di FAISS lengkap
+            dengan sitasi sumber dan skor kemiripan. Anda juga dapat mengunggah dokumen tambahan.
           </p>
           <div class="sample-questions">
-            <button type="button" class="sample-chip">Apa itu Data Mining?</button>
-            <button type="button" class="sample-chip">Bagaimana cara kerja chatbot RAG?</button>
-            <button type="button" class="sample-chip">Format dokumen apa saja yang didukung?</button>
+            <button type="button" class="sample-chip">Bagaimana strategi melawan serangan ransomware menurut jurnal?</button>
+            <button type="button" class="sample-chip">Bandingkan penggunaan COBIT 2019 dan ISO 27001 pada jurnal keamanan informasi.</button>
+            <button type="button" class="sample-chip">Bagaimana resep membuat rendang daging sapi?</button>
           </div>
         </div>
       </section>

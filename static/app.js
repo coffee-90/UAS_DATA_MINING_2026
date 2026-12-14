@@ -22,6 +22,14 @@ const sendBtnEl = document.getElementById("sendBtn");
 const fileInputEl = document.getElementById("fileInput");
 const uploadZoneEl = document.getElementById("uploadZone");
 const sidebarEl = document.getElementById("sidebar");
+const strategySelectEl = document.getElementById("strategySelect");
+const retrievalSelectEl = document.getElementById("retrievalSelect");
+const statDocsEl = document.getElementById("statDocs");
+const statWordsEl = document.getElementById("statWords");
+const statChunksEl = document.getElementById("statChunks");
+const statDbEl = document.getElementById("statDb");
+const evalPanelEl = document.getElementById("evalPanel");
+const evalSummaryBodyEl = document.getElementById("evalSummaryBody");
 
 function apiHeaders(extra = {}) {
   return { "X-Session-ID": sessionId, ...extra };
@@ -50,8 +58,61 @@ async function loadHealth() {
   }
 }
 
+async function loadStats() {
+  try {
+    const strategy = strategySelectEl.value;
+    const res = await fetch(`/api/stats?strategy=${encodeURIComponent(strategy)}`, {
+      headers: apiHeaders(),
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    statDocsEl.textContent = String(data.document_count);
+    statWordsEl.textContent = Number(data.total_words || 0).toLocaleString("id-ID");
+    statChunksEl.textContent = Number(data.chunk_count || 0).toLocaleString("id-ID");
+    statDbEl.textContent = "FAISS";
+  } catch {
+    // Ignore transient stats errors
+  }
+}
+
+async function loadEvaluation() {
+  try {
+    const res = await fetch("/api/evaluation");
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data.available || !data.configs) return;
+
+    evalSummaryBodyEl.innerHTML = "";
+    for (const [name, metrics] of Object.entries(data.configs)) {
+      const row = document.createElement("div");
+      row.className = "eval-row";
+
+      const title = document.createElement("strong");
+      title.textContent = name;
+
+      const line = document.createElement("div");
+      line.className = "eval-metrics";
+      const rAtK = metrics.recall_at_k != null ? `Recall@K: ${(metrics.recall_at_k * 100).toFixed(1)}%` : "Recall@K: -";
+      const cp = metrics.context_precision != null ? `CtxPrec: ${(metrics.context_precision * 100).toFixed(1)}%` : "CtxPrec: -";
+      const faith = `Faithfulness: ${(metrics.faithfulness * 100).toFixed(1)}%`;
+      const rel = `Relevance: ${(metrics.answer_relevance * 100).toFixed(1)}%`;
+      const ood = `OOD Acc: ${(metrics.ood_accuracy * 100).toFixed(1)}%`;
+      line.textContent = `${rAtK} • ${cp} • ${faith} • ${rel} • ${ood}`;
+
+      row.append(title, line);
+      evalSummaryBodyEl.appendChild(row);
+    }
+    evalPanelEl.classList.remove("hidden");
+  } catch {
+    // Evaluation optional until evaluate.py runs
+  }
+}
+
 async function loadDocuments() {
-  const res = await fetch("/api/documents", { headers: apiHeaders() });
+  const strategy = strategySelectEl.value;
+  const res = await fetch(`/api/documents?strategy=${encodeURIComponent(strategy)}`, {
+    headers: apiHeaders(),
+  });
   const docs = await res.json();
   docCountEl.textContent = String(docs.length);
   docListEl.innerHTML = "";
@@ -70,7 +131,8 @@ async function loadDocuments() {
 
     const sub = document.createElement("div");
     sub.className = "doc-sub";
-    sub.textContent = `${doc.is_default ? "Bawaan" : "Unggahan"} • ${doc.chunk_count} chunk`;
+    const words = doc.word_count ? ` • ${Number(doc.word_count).toLocaleString("id-ID")} kata` : "";
+    sub.textContent = `${doc.is_default ? "Jurnal Bawaan" : "Unggahan"} • ${doc.chunk_count} chunk${words}`;
 
     meta.append(name, sub);
     li.appendChild(meta);
@@ -87,6 +149,7 @@ async function loadDocuments() {
 
     docListEl.appendChild(li);
   }
+  await loadStats();
 }
 
 async function deleteDocument(docId) {
@@ -105,7 +168,7 @@ async function uploadFiles(files) {
   for (const file of files) {
     formData.append("files", file);
   }
-  showUploadStatus("Mengunggah dan memproses dokumen...");
+  showUploadStatus("Mengunggah, preprocessing, dan mengindeks ke FAISS...");
 
   try {
     const res = await fetch("/api/documents/upload", {
@@ -138,7 +201,7 @@ function appendMessage(role, text, extra = null) {
     details.className = "sources-box";
 
     const summary = document.createElement("summary");
-    summary.textContent = `Lihat Sumber & Skor Kemiripan (${extra.sources.length})`;
+    summary.textContent = `Lihat Sumber & Skor Kemiripan (${extra.sources.length} • ${extra.chunking_strategy}/${extra.retrieval_mode})`;
     details.appendChild(summary);
 
     if (extra.rewritten_query && extra.rewritten_query !== extra.original_question) {
@@ -154,9 +217,17 @@ function appendMessage(role, text, extra = null) {
 
       const header = document.createElement("div");
       header.className = "source-card-header";
+      const fileSpan = document.createElement("span");
+      fileSpan.textContent = `${src.filename} (Chunk #${src.chunk_index + 1})`;
+      const scoreSpan = document.createElement("span");
+      scoreSpan.className = "source-score";
       const pct = Math.round(src.score * 100);
-      header.innerHTML = `<span></span><span class="source-score">Skor: ${src.score.toFixed(2)} (${pct}%)</span>`;
-      header.firstChild.textContent = `${src.filename} (Chunk #${src.chunk_index + 1})`;
+      if (extra.retrieval_mode === "hybrid") {
+        scoreSpan.textContent = `Hybrid: ${src.score.toFixed(2)} (${pct}%) | Dense: ${src.dense_score.toFixed(2)} | BM25: ${src.bm25_score.toFixed(2)}`;
+      } else {
+        scoreSpan.textContent = `Cosine: ${src.score.toFixed(2)} (${pct}%)`;
+      }
+      header.append(fileSpan, scoreSpan);
 
       const snippet = document.createElement("p");
       snippet.className = "source-snippet";
@@ -177,16 +248,23 @@ async function sendQuestion(question) {
   const trimmed = question.trim();
   if (!trimmed) return;
 
+  const chunkingStrategy = strategySelectEl.value;
+  const retrievalMode = retrievalSelectEl.value;
+
   appendMessage("user", trimmed);
   questionInputEl.value = "";
   sendBtnEl.disabled = true;
-  const loadingMsg = appendMessage("assistant", "Sedang mencari informasi di dokumen...");
+  const loadingMsg = appendMessage("assistant", "Sedang mencari di indeks FAISS & menyusun jawaban...");
 
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: apiHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({ question: trimmed }),
+      body: JSON.stringify({
+        question: trimmed,
+        chunking_strategy: chunkingStrategy,
+        retrieval_mode: retrievalMode,
+      }),
     });
     const data = await res.json();
     loadingMsg.remove();
@@ -200,6 +278,8 @@ async function sendQuestion(question) {
       sources: data.sources,
       rewritten_query: data.rewritten_query,
       original_question: trimmed,
+      chunking_strategy: data.chunking_strategy || chunkingStrategy,
+      retrieval_mode: data.retrieval_mode || retrievalMode,
     });
   } catch {
     loadingMsg.remove();
@@ -222,6 +302,7 @@ questionInputEl.addEventListener("keydown", (e) => {
   }
 });
 
+strategySelectEl.addEventListener("change", () => loadDocuments());
 fileInputEl.addEventListener("change", (e) => uploadFiles(e.target.files));
 
 uploadZoneEl.addEventListener("dragover", (e) => {
@@ -255,3 +336,4 @@ document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
 
 loadHealth();
 loadDocuments();
+loadEvaluation();
