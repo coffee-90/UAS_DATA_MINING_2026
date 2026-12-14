@@ -136,3 +136,35 @@ def test_chat_missing_api_key_returns_503():
         json={"question": "Apa itu RAG?"},
     )
     assert res.status_code == 503
+
+
+def test_stats_and_evaluation_endpoints():
+    client = _build_client()
+    stats = client.get("/api/stats", headers={"X-Session-ID": "s1"})
+    assert stats.status_code == 200
+    body = stats.json()
+    assert body["vector_db"] == "FAISS (IndexFlatIP)"
+    assert body["document_count"] == 1
+    assert body["total_words"] > 0
+    assert body["total_tokens"] > 0
+    assert "strategies" in body
+
+    eval_res = client.get("/api/evaluation")
+    assert eval_res.status_code == 200
+
+
+def test_chat_accepts_strategy_and_retrieval_mode():
+    client = _build_client()
+    res = client.post(
+        "/api/chat",
+        headers={"X-Session-ID": "s1"},
+        json={
+            "question": "Apa itu RAG?",
+            "chunking_strategy": "recursive",
+            "retrieval_mode": "hybrid",
+        },
+    )
+    assert res.status_code == 200
+    src = res.json()["sources"][0]
+    assert "dense_score" in src
+    assert "bm25_score" in src

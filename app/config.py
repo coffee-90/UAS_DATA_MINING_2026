@@ -21,6 +21,8 @@ class Settings:
     max_history_turns: int
     session_ttl_seconds: int
     default_docs_dir: Path
+    index_dir: Path
+    evaluation_dir: Path
 
 
 def get_settings() -> Settings:
@@ -39,4 +41,6 @@ def get_settings() -> Settings:
         max_history_turns=int(os.getenv("MAX_HISTORY_TURNS", "6")),
         session_ttl_seconds=int(os.getenv("SESSION_TTL_SECONDS", "3600")),
         default_docs_dir=BASE_DIR / "data" / "default_docs",
+        index_dir=BASE_DIR / "data" / "index",
+        evaluation_dir=BASE_DIR / "evaluation",
     )

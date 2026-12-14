@@ -255,12 +255,13 @@ class RAGStore:
         filename: str,
         content: bytes,
         is_default: bool = False,
+        doc_id: str | None = None,
     ) -> DocumentInfo:
         text = parse_document(filename, content)
         pieces = chunk_text(text, strategy=self.chunking_strategy)
         embeddings = _normalize_rows(self._embedder.encode(pieces))
         chunk_tokens = [preprocess_text(piece) for piece in pieces]
-        doc_id = uuid.uuid4().hex[:12]
+        doc_id = doc_id or uuid.uuid4().hex[:12]
         info = DocumentInfo(
             doc_id=doc_id,
             filename=filename,
