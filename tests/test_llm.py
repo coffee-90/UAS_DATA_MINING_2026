@@ -34,3 +34,66 @@ def test_groq_generate_answer_parses_response():
     chunks = [RetrievedChunk("doc.md", 0, "RAG menggabungkan retrieval dan LLM.", 0.9, True)]
     answer = asyncio.run(client.generate_answer("Apa itu RAG?", chunks, []))
     assert "RAG" in answer
+
+
+def test_system_prompt_requires_inline_citations():
+    from app.llm import SYSTEM_PROMPT
+
+    assert "sitasi" in SYSTEM_PROMPT.lower()
+    assert "[" in SYSTEM_PROMPT and "]" in SYSTEM_PROMPT
+
+
+def test_generate_baseline_answer_sends_no_context():
+    captured: list[bytes] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured.append(request.content)
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": "Jawaban baseline."}]}}]},
+        )
+
+    client = LLMClient(
+        provider="gemini",
+        api_key="test-key",
+        model="gemini-3.5-flash-lite",
+        transport=httpx.MockTransport(handler),
+    )
+    ans = asyncio.run(client.generate_baseline_answer("Apa itu ISO 27001?"))
+    assert ans == "Jawaban baseline."
+    assert b"Konteks dokumen:" not in captured[0]
+
+
+def test_judge_rag_response_parses_scores():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {"text": '```json\n{"faithfulness": 0.92, "answer_relevance": 0.88}\n```'}
+                            ]
+                        }
+                    }
+                ]
+            },
+        )
+
+    client = LLMClient(
+        provider="gemini",
+        api_key="test-key",
+        model="gemini-3.5-flash-lite",
+        transport=httpx.MockTransport(handler),
+    )
+    scores = asyncio.run(
+        client.judge_rag_response(
+            question="Apa itu ISO 27001?",
+            context="ISO 27001 adalah standar keamanan informasi.",
+            answer="ISO 27001 adalah standar keamanan informasi [jurnal.pdf].",
+            ground_truth="Standar manajemen keamanan informasi.",
+        )
+    )
+    assert scores["faithfulness"] == pytest.approx(0.92)
+    assert scores["answer_relevance"] == pytest.approx(0.88)
