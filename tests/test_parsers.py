@@ -2,7 +2,7 @@ import io
 import pytest
 from docx import Document
 
-from app.parsers import DocumentParseError, chunk_text, parse_document
+from app.parsers import DocumentParseError, chunk_text, parse_document, preprocess_text
 
 
 def test_parse_markdown_and_txt():
@@ -41,3 +41,26 @@ def test_chunk_text_splits_with_overlap():
     chunks = chunk_text(text, chunk_size=200, overlap=50)
     assert len(chunks) >= 3
     assert all(len(c) <= 220 for c in chunks)
+
+
+def test_preprocess_text_case_folding_and_tokenizing():
+    tokens = preprocess_text("Keamanan ISO-27001, Bab 2! (Test)")
+    assert tokens == ["keamanan", "iso", "27001", "bab", "2", "test"]
+
+
+def test_recursive_chunking_preserves_paragraphs_and_differs_from_fixed():
+    text = (
+        "Paragraf pertama membahas ISO 27001 dalam tata kelola keamanan informasi secara menyeluruh.\n\n"
+        "Paragraf kedua membahas COBIT 2019 dan tingkat kapabilitas keamanan sistem informasi rumah sakit.\n\n"
+        "Paragraf ketiga membahas OWASP ZAP dan pengujian penetrasi jaringan sekolah menggunakan ISSAF."
+    )
+    fixed = chunk_text(text, chunk_size=140, overlap=30, strategy="fixed")
+    recursive = chunk_text(text, chunk_size=140, overlap=30, strategy="recursive")
+    assert len(fixed) >= 2
+    assert len(recursive) >= 2
+    assert recursive[0].startswith("Paragraf pertama")
+    assert "Paragraf kedua" in recursive[1]
+    assert fixed != recursive
+
+    with pytest.raises(ValueError):
+        chunk_text(text, strategy="unknown")

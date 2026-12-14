@@ -4,9 +4,12 @@ from pathlib import Path
 import re
 
 from docx import Document
+import pymupdf
 from pypdf import PdfReader
 
 SUPPORTED_EXTENSIONS = {".pdf", ".md", ".csv", ".docx", ".txt"}
+CHUNKING_STRATEGIES = ("fixed", "recursive")
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
 class DocumentParseError(Exception):
@@ -14,17 +17,29 @@ class DocumentParseError(Exception):
 
 
 def _normalize_text(text: str) -> str:
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
 
+def preprocess_text(text: str) -> list[str]:
+    """Explicit NLP preprocessing: case folding, punctuation removal, and tokenizing."""
+    folded = text.lower()
+    return _TOKEN_RE.findall(folded)
+
+
 def _parse_pdf(content: bytes) -> str:
+    pages: list[str] = []
     try:
-        reader = PdfReader(io.BytesIO(content))
-        pages = [page.extract_text() or "" for page in reader.pages]
-    except Exception as exc:
-        raise DocumentParseError("File PDF tidak dapat dibaca atau rusak.") from exc
+        with pymupdf.open(stream=content, filetype="pdf") as doc:
+            pages = [page.get_text("text") or "" for page in doc]
+    except Exception:
+        try:
+            reader = PdfReader(io.BytesIO(content))
+            pages = [page.extract_text() or "" for page in reader.pages]
+        except Exception as exc:
+            raise DocumentParseError("File PDF tidak dapat dibaca atau rusak.") from exc
 
     combined = _normalize_text("\n\n".join(pages))
     if not combined:
@@ -93,8 +108,8 @@ def parse_document(filename: str, content: bytes) -> str:
     return extracted
 
 
-def chunk_text(text: str, chunk_size: int = 500, overlap: int = 100) -> list[str]:
-    """Split text into overlapping chunks while respecting word boundaries."""
+def chunk_text_fixed(text: str, chunk_size: int = 500, overlap: int = 100) -> list[str]:
+    """Fixed-size sliding-window chunking respecting word boundaries."""
     cleaned = _normalize_text(text)
     if not cleaned:
         return []
@@ -120,3 +135,78 @@ def chunk_text(text: str, chunk_size: int = 500, overlap: int = 100) -> list[str
         start = max(end - step_back, start + 1)
 
     return chunks
+
+
+def _recursive_split(text: str, separators: tuple[str, ...], chunk_size: int) -> list[str]:
+    if len(text) <= chunk_size or not separators:
+        return [text]
+
+    sep = separators[0]
+    if sep not in text:
+        return _recursive_split(text, separators[1:], chunk_size)
+
+    raw_parts = text.split(sep)
+    segments: list[str] = []
+    for idx, part in enumerate(raw_parts):
+        piece = part.strip()
+        if not piece:
+            continue
+        if sep in (". ", "! ", "? ") and idx < len(raw_parts) - 1:
+            piece = f"{piece}{sep[0]}"
+        if len(piece) > chunk_size:
+            segments.extend(_recursive_split(piece, separators[1:], chunk_size))
+        else:
+            segments.append(piece)
+    return segments
+
+
+def chunk_text_recursive(text: str, chunk_size: int = 500, overlap: int = 100) -> list[str]:
+    """Recursive structure-aware chunking by paragraph, line, sentence, then word."""
+    cleaned = _normalize_text(text)
+    if not cleaned:
+        return []
+    if len(cleaned) <= chunk_size:
+        return [cleaned]
+
+    units = _recursive_split(cleaned, ("\n\n", "\n", ". ", "! ", "? ", " "), chunk_size)
+    chunks: list[str] = []
+    current = ""
+
+    for unit in units:
+        if len(unit) > chunk_size:
+            if current:
+                chunks.append(current)
+                current = ""
+            chunks.extend(chunk_text_fixed(unit, chunk_size=chunk_size, overlap=overlap))
+            continue
+
+        candidate = f"{current}\n\n{unit}" if current else unit
+        if len(candidate) <= chunk_size:
+            current = candidate
+        else:
+            if current:
+                chunks.append(current)
+                tail = current[-overlap:].strip() if overlap > 0 else ""
+                if tail and " " in tail:
+                    tail = tail.split(" ", 1)[1].strip()
+                current = f"{tail} {unit}".strip() if tail and len(tail) + len(unit) + 1 <= chunk_size else unit
+            else:
+                current = unit
+
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def chunk_text(
+    text: str,
+    chunk_size: int = 500,
+    overlap: int = 100,
+    strategy: str = "recursive",
+) -> list[str]:
+    """Split text using the requested chunking strategy ('fixed' or 'recursive')."""
+    if strategy == "fixed":
+        return chunk_text_fixed(text, chunk_size=chunk_size, overlap=overlap)
+    if strategy == "recursive":
+        return chunk_text_recursive(text, chunk_size=chunk_size, overlap=overlap)
+    raise ValueError(f"Strategi chunking '{strategy}' tidak didukung. Pilih: {CHUNKING_STRATEGIES}")
