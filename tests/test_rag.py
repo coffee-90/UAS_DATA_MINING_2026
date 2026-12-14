@@ -61,3 +61,63 @@ def test_history_keeps_recent_turns_and_resets():
     assert hist[0]["content"] == "q2"
     store.reset_history("sess-a")
     assert store.get_history("sess-a") == []
+
+
+class CountingEmbedder(FakeEmbedder):
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        self.calls += 1
+        return super().encode(texts)
+
+
+def test_faiss_persistence_and_manifest_invalidation(tmp_path):
+    docs_dir = tmp_path / "docs"
+    index_dir = tmp_path / "index"
+    docs_dir.mkdir()
+    (docs_dir / "jurnal1.md").write_text("Data mining keamanan informasi dan kucing.", encoding="utf-8")
+
+    emb1 = CountingEmbedder()
+    store1 = RAGStore(embedder=emb1, similarity_threshold=0.2, top_k=4, chunking_strategy="recursive", index_dir=index_dir)
+    store1.load_or_build_default_docs(docs_dir)
+    assert emb1.calls == 1
+
+    emb2 = CountingEmbedder()
+    store2 = RAGStore(embedder=emb2, similarity_threshold=0.2, top_k=4, chunking_strategy="recursive", index_dir=index_dir)
+    store2.load_or_build_default_docs(docs_dir)
+    assert emb2.calls == 0
+    assert len(store2.list_documents("s1")) == 1
+
+    (docs_dir / "jurnal2.md").write_text("Anjing penjaga jaringan komputer.", encoding="utf-8")
+    emb3 = CountingEmbedder()
+    store3 = RAGStore(embedder=emb3, similarity_threshold=0.2, top_k=4, chunking_strategy="recursive", index_dir=index_dir)
+    store3.load_or_build_default_docs(docs_dir)
+    assert emb3.calls >= 1
+    assert len(store3.list_documents("s1")) == 2
+
+
+def test_hybrid_search_boosts_keyword_match_and_blocks_out_of_domain():
+    store = RAGStore(embedder=FakeEmbedder(), similarity_threshold=0.5, top_k=4)
+    store.add_document(None, "a.txt", b"Data mining umum di perusahaan.", is_default=True)
+    store.add_document(None, "b.txt", b"Data mining audit COBIT 2019 rumah sakit.", is_default=True)
+
+    hits = store.search("sess-a", "audit data mining COBIT 2019", mode="hybrid")
+    assert len(hits) == 2
+    assert hits[0].filename == "b.txt"
+    assert hits[0].bm25_score > 0
+    assert hits[0].dense_score >= 0.5
+
+    ood = store.search("sess-a", "resep soto ayam tradisional", mode="hybrid")
+    assert ood == []
+
+
+def test_store_stats_report_faiss_and_token_counts():
+    store = RAGStore(embedder=FakeEmbedder(), chunking_strategy="fixed")
+    store.add_document(None, "jurnal.md", b"Keamanan ISO 27001 sistem informasi.", is_default=True)
+    stats = store.get_stats("sess-a")
+    assert stats["vector_db"] == "FAISS (IndexFlatIP)"
+    assert stats["chunking_strategy"] == "fixed"
+    assert stats["document_count"] == 1
+    assert stats["total_words"] >= 5
+    assert stats["total_tokens"] >= 5
