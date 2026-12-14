@@ -1,93 +1,107 @@
-# Chatbot Transformer RAG
+# Chatbot Transformer RAG — Analisis Jurnal Penelitian Keamanan Informasi
 
-Chatbot tanya-jawab dokumen berbasis **RAG (Retrieval-Augmented Generation)** yang berjalan di browser.
-Proyek tugas akhir mata kuliah **Data Mining**. Pengguna bisa mengunggah dokumen (`.pdf`, `.md`, `.csv`, `.docx`, `.txt`)
-atau memakai dokumen bawaan, lalu bertanya dalam bahasa alami. Setiap jawaban disertai **sumber kutipan dan skor kemiripan**
-sehingga proses pencarian informasinya transparan.
+Aplikasi chatbot tanya-jawab dokumen berbasis **Arsitektur Transformer & RAG (Retrieval-Augmented Generation)** yang berjalan di browser, dirancang sebagai proyek Capstone UAS Magister Teknik Informatika (S2) mata kuliah **Data Mining / NLP**.
+
+## Fitur Utama
+
+- **Corpus Domain Spesifik:** 20 jurnal penelitian PDF bidang **Keamanan Informasi** (`data/default_docs/`, total **77.170 kata** / **80.602 token**) + dukungan unggah mandiri multi-format (`.pdf`, `.md`, `.csv`, `.docx`, `.txt`, maks. 10 MB) per sesi secara terisolasi.
+- **Preprocessing NLP Eksplisit (`app/parsers.py`):** Ekstraksi teks PDF via `PyMuPDF` (fallback `pypdf`), normalisasi teks, *case folding*, penghapusan tanda baca, dan *tokenizing*.
+- **Perbandingan 2 Strategi Chunking:**
+  - `fixed` — *Fixed-Size Sliding Window* (500 karakter, overlap 100; 1.546 chunk).
+  - `recursive` — *Recursive Structure-Aware Chunking* berbasis paragraf/kalimat (500 karakter, overlap 100; 1.606 chunk).
+- **Vector Database Lokal Persisten (`app/vector_store.py`):** Indeks **FAISS (`IndexFlatIP`)** dengan vektor 384 dimensi L2-normalized dari model Transformer lokal `paraphrase-multilingual-MiniLM-L12-v2`, tersimpan persisten di `data/index/{strategy}/` dengan *manifest invalidation* otomatis.
+- **Optimasi Lanjutan:**
+  - **Hybrid Search (BM25 + FAISS Dense Vector):** Menggabungkan skor leksikal Okapi BM25 berbasis token hasil preprocessing dengan skor semantik cosine similarity FAISS (`alpha = 0.7`), serta dapat dibandingkan langsung dengan mode *Dense Only* di dashboard.
+  - **Conversational Memory (Multi-Turn):** Menyimpan 6 giliran percakapan terakhir per sesi dengan *query rewriting* sebelum retrieval.
+- **Prompt Grounding & Sitasi Inline (`app/llm.py`):** Memaksa model menjawab hanya dari konteks dengan sitasi `[nama_file]` langsung di teks jawaban serta menolak pertanyaan *out-of-domain* secara jujur.
+- **Dashboard Web Interaktif (`static/`):** Menampilkan statistik korpus, pemilih strategi chunking & mode retrieval, panel sumber kutipan dengan skor Hybrid/Dense/BM25, dan ringkasan hasil evaluasi ablasi.
+- **Modul Evaluasi Akademik (`evaluate.py`):** Pengujian otomatis 20 pasang Q&A *ground truth* (10 *single-hop*, 5 *multi-hop*, 5 *out-of-domain*) dengan metrik *Recall@K*, *Context Precision*, *Faithfulness*, *Answer Relevance*, *OOD Refusal Accuracy*, dan *Citation Rate*.
 
 ## Cara Menjalankan
 
 ```bash
 pip install -r requirements.txt
-copy .env.example .env        # lalu isi LLM_API_KEY
-python -m uvicorn app.main:app --port 8000
+copy .env.example .env        # isi LLM_API_KEY (Gemini atau Groq)
+
+# 1. Bangun indeks FAISS persisten (fixed & recursive)
+python ingest.py
+
+# 2. Jalankan server web dashboard
+python app.py
+# atau: python -m uvicorn app.main:app --port 8000
 ```
 
-Buka http://localhost:8000. Saat pertama dijalankan, model embedding (~470 MB) diunduh otomatis.
+Buka `http://localhost:8000` di browser.
 
-### Konfigurasi (`.env`)
+> **Catatan Windows:** Jika perintah `python` mengarah ke *App execution alias* Microsoft Store, jalankan menggunakan path lengkap interpreter Python (mis. `C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\python.exe app.py`).
 
-| Variabel | Default | Keterangan |
-|---|---|---|
-| `LLM_PROVIDER` | `gemini` | `gemini` atau `groq` |
-| `LLM_API_KEY` | - | API key penyedia LLM (wajib untuk chat) |
-| `LLM_MODEL` | `gemini-3.5-flash-lite` | Untuk Groq mis. `llama-3.3-70b-versatile` |
-| `EMBEDDING_MODEL` | `paraphrase-multilingual-MiniLM-L12-v2` | Model Transformer lokal |
-| `MAX_UPLOAD_MB` | `10` | Batas ukuran file |
-| `SIMILARITY_THRESHOLD` | `0.2` | Skor cosine minimum agar potongan dipakai |
-| `TOP_K` | `4` | Jumlah potongan teratas yang diambil |
-| `MAX_HISTORY_TURNS` | `6` | Giliran percakapan yang diingat per sesi |
-| `SESSION_TTL_SECONDS` | `3600` | Sesi tidak aktif dibersihkan setelah waktu ini |
+### Menjalankan Evaluasi 20 Q&A & Analisis Ablasi
 
-> Jangan commit file `.env`. File ini sudah ada di `.gitignore`.
+```bash
+python evaluate.py
+```
 
-## Pipeline Data Mining
+Hasil disimpan ke `evaluation/results.csv`, `evaluation/results.json`, dan `evaluation/summary.json` (otomatis tampil di panel evaluasi Dashboard UI).
+
+## Arsitektur Pipeline RAG
 
 ```mermaid
 flowchart LR
-    A[Dokumen PDF/MD/CSV/DOCX/TXT] --> B[Ekstraksi & Preprocessing]
-    B --> C[Chunking 500 karakter, overlap 100]
-    C --> D[Transformer Embedding<br/>MiniLM multilingual, 384 dim]
-    D --> E[(Vektor per sesi)]
-    Q[Pertanyaan] --> R[Query Rewriting<br/>pakai riwayat chat]
-    R --> S[Embedding pertanyaan]
-    S --> T[Cosine Similarity top-k]
-    E --> T
-    T -->|skor >= threshold| U[LLM: jawaban dari konteks]
-    T -->|tidak ada| V[Jawaban jujur: tidak ditemukan]
-    U --> W[Jawaban + sumber + skor]
+    A[20 Jurnal PDF + Upload User] --> B[Ekstraksi PyMuPDF / DOCX / CSV]
+    B --> C[Preprocessing: Case Folding & Tokenizing]
+    C --> D1[Fixed-Size Chunking]
+    C --> D2[Recursive Chunking]
+    D1 & D2 --> E[Transformer Embedding<br/>MiniLM-L12-v2, 384-dim]
+    E --> F[(FAISS IndexFlatIP Persisten)]
+    C --> G[(Okapi BM25 Index)]
+    Q[Pertanyaan User] --> R[Query Rewriting Multi-Turn]
+    R --> S[Embedding + Tokenizing Query]
+    S --> T[Hybrid Search: 0.7 Dense + 0.3 BM25]
+    F --> T
+    G --> T
+    T -->|dense >= threshold| U[LLM Grounded + Sitasi Inline]
+    T -->|tidak relevan| V[Penolakan Jujur Out-of-Domain]
+    U --> W[Jawaban + Panel Sumber & Skor]
 ```
 
-1. **Ekstraksi & preprocessing** (`app/parsers.py`): teks diambil dari tiap format dan dinormalisasi. Baris CSV diubah menjadi `kolom: nilai`.
-   PDF hasil scan (tanpa teks) ditolak dengan pesan yang jelas.
-2. **Chunking**: teks dipecah ±500 karakter dengan overlap ±100 agar konteks tidak terputus, dengan batas kata dijaga.
-3. **Transformer embedding** (`app/rag.py`): tiap potongan diubah menjadi vektor 384 dimensi oleh `sentence-transformers`, lalu dinormalisasi (L2).
-4. **Retrieval**: karena vektor sudah ternormalisasi, *cosine similarity* dihitung sebagai dot product (`numpy`). Diambil `top_k` potongan dengan skor di atas threshold.
-5. **Query rewriting** (percakapan multi-turn): pertanyaan lanjutan seperti "jelaskan lebih detail" ditulis ulang menjadi kueri mandiri memakai riwayat chat sebelum dicari.
-6. **Generasi jawaban** (`app/llm.py`): LLM diminta menjawab **hanya** dari potongan konteks. Jika tidak ada potongan relevan, LLM tidak dipanggil
-   dan sistem menjawab bahwa informasi tidak ditemukan (mencegah halusinasi).
+## Hasil Evaluasi Kuantitatif & Analisis Ablasi (20 Q&A)
+
+Dataset uji `evaluation/qa_dataset.json`: 10 *single-hop*, 5 *multi-hop*, 5 *out-of-domain* (`top_k = 4`, `SIMILARITY_THRESHOLD = 0.2`, model embedding `paraphrase-multilingual-MiniLM-L12-v2`, generator `gemini-3.5-flash-lite`).
+
+| Konfigurasi | Recall@4 | Recall Single-Hop | Recall Multi-Hop | Context Precision | Faithfulness | Answer Relevance | OOD Refusal | Citation Rate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `baseline_no_rag` (Tanpa RAG) | - | - | - | - | 45.0% | 33.8% | 0.0% | 0.0% |
+| `rag_fixed_dense` | 90.0% | 100.0% | 70.0% | 81.7% | 95.0% | 77.0% | 80.0% | 100.0% |
+| `rag_recursive_dense` | **96.7%** | **100.0%** | **90.0%** | 91.7% | 90.0% | 81.3% | **100.0%** | 86.7% |
+| `rag_recursive_hybrid` (BM25+FAISS) | 90.0% | **100.0%** | 70.0% | **93.3%** | **100.0%** | **91.0%** | **100.0%** | **100.0%** |
+
+**Temuan Utama:**
+1. **RAG vs Baseline LLM:** Penambahan RAG meningkatkan *Faithfulness* dari 45.0% menjadi hingga **100.0%**, *Answer Relevance* dari 33.8% menjadi **91.0%**, dan *Out-of-Domain Refusal* dari 0.0% menjadi **100.0%**.
+2. **Recursive vs Fixed-Size Chunking:** *Recursive Chunking* menjaga keutuhan batas paragraf/kalimat sehingga *Recall Multi-Hop* naik signifikan dari 70.0% menjadi **90.0%** dan *Context Precision* naik dari 81.7% menjadi **91.7%**.
+3. **Hybrid Search (BM25 + Dense) vs Dense Only:** Kombinasi BM25 + FAISS mencapai *Context Precision* (**93.3%**), *Faithfulness* (**100.0%**), *Answer Relevance* (**91.0%**), dan *Citation Rate* (**100.0%**) tertinggi, dengan trade-off kecil pada *Recall Multi-Hop* (70.0%) ketika istilah leksikal pada satu dokumen sangat dominan.
 
 ## Struktur Proyek
 
+```text
+app.py                Entrypoint utama server web FastAPI
+ingest.py             CLI & modul ingestion korpus ke FAISS persisten
+rag_pipeline.py       Facade arsitektur RAG (FAISS, BM25, Embedder, LLM)
+evaluate.py           Script evaluasi 20 Q&A dan eksperimen ablasi
+app/
+  config.py           Konfigurasi environment (.env)
+  parsers.py          Ekstraksi dokumen, preprocessing, & dual chunking
+  vector_store.py     Wrapper FAISS IndexFlatIP persisten & Okapi BM25
+  rag.py              RAGStore, manajemen sesi, & hybrid retrieval
+  llm.py              Klien Gemini/Groq, grounding sitasi, baseline & judge
+  main.py             Endpoint REST FastAPI & static dashboard mount
+static/               Antarmuka dashboard browser (HTML/CSS/JS)
+data/default_docs/    20 jurnal penelitian Keamanan Informasi (PDF)
+evaluation/           qa_dataset.json, results.csv, results.json, summary.json
+tests/                Unit & integration tests (pytest)
 ```
-app/          config.py, parsers.py, rag.py, llm.py, main.py (FastAPI)
-static/       index.html, styles.css, app.js (antarmuka browser)
-data/default_docs/   dokumen bawaan
-tests/        pytest
-docs/superpowers/    dokumen desain dan rencana implementasi
-```
 
-## API
-
-| Endpoint | Fungsi |
-|---|---|
-| `GET /api/health` | Status server dan konfigurasi LLM |
-| `GET /api/documents` | Dokumen bawaan + unggahan sesi |
-| `POST /api/documents/upload` | Unggah satu atau beberapa file |
-| `DELETE /api/documents/{doc_id}` | Hapus dokumen unggahan (dokumen bawaan: 403) |
-| `POST /api/chat` | Tanya-jawab; mengembalikan `answer`, `rewritten_query`, `sources` |
-| `POST /api/chat/reset` | Hapus riwayat percakapan sesi |
-
-Sesi dibedakan lewat header `X-Session-ID` (UUID yang dibuat browser).
-
-## Pengujian
+## Pengujian Otomatis
 
 ```bash
-python -m pytest -q
+python -m pytest -v
 ```
-
-## Batasan
-
-- Data sesi disimpan di memori server, jadi hilang saat server restart.
-- Tidak ada OCR: PDF hasil scan gambar tidak didukung.
-- Jawaban bergantung pada kualitas LLM eksternal dan perlu koneksi internet.

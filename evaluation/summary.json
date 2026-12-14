@@ -1,0 +1,54 @@
+{
+  "dataset_size": 20,
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "llm_provider": "gemini",
+  "llm_model": "gemini-3.5-flash-lite",
+  "top_k": 4,
+  "similarity_threshold": 0.2,
+  "configs": {
+    "baseline_no_rag": {
+      "total_questions": 20,
+      "recall_at_k": null,
+      "recall_single_hop": null,
+      "recall_multi_hop": null,
+      "context_precision": null,
+      "faithfulness": 0.45,
+      "answer_relevance": 0.3375,
+      "ood_accuracy": 0.0,
+      "citation_rate": 0.0
+    },
+    "rag_fixed_dense": {
+      "total_questions": 20,
+      "recall_at_k": 0.9,
+      "recall_single_hop": 1.0,
+      "recall_multi_hop": 0.7,
+      "context_precision": 0.8167,
+      "faithfulness": 0.95,
+      "answer_relevance": 0.77,
+      "ood_accuracy": 0.8,
+      "citation_rate": 1.0
+    },
+    "rag_recursive_dense": {
+      "total_questions": 20,
+      "recall_at_k": 0.9667,
+      "recall_single_hop": 1.0,
+      "recall_multi_hop": 0.9,
+      "context_precision": 0.9167,
+      "faithfulness": 0.9,
+      "answer_relevance": 0.8125,
+      "ood_accuracy": 1.0,
+      "citation_rate": 0.8667
+    },
+    "rag_recursive_hybrid": {
+      "total_questions": 20,
+      "recall_at_k": 0.9,
+      "recall_single_hop": 1.0,
+      "recall_multi_hop": 0.7,
+      "context_precision": 0.9333,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.91,
+      "ood_accuracy": 1.0,
+      "citation_rate": 1.0
+    }
+  }
+}

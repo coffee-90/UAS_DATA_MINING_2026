@@ -1,0 +1,177 @@
+[
+  {
+    "id": "Q01",
+    "category": "single_hop",
+    "question": "Apa pendekatan komprehensif yang direkomendasikan untuk memerangi serangan ransomware menurut jurnal?",
+    "ground_truth": "Pendekatan komprehensif mencakup perlindungan teknis yang kuat, kesadaran pengguna yang tinggi, pembaruan sistem rutin, pencadangan data rutin, kebijakan keamanan yang kuat, serta perencanaan darurat yang baik.",
+    "expected_sources": [
+      "01_Strategi Keamanan Sistem Informasi untuk Melawan Serangan Ransomware.pdf"
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "single_hop",
+    "question": "Apa saja empat langkah utama dalam konsep Manajemen Identitas dan Akses (IAM) serta manfaat Single Sign-On (SSO)?",
+    "ground_truth": "Konsep IAM mencakup empat langkah utama: identifikasi, otentikasi, otorisasi, dan audit. Single Sign-On (SSO) dan federasi identitas memungkinkan pengguna mengakses berbagai aplikasi dengan satu kredensial tanpa login berulang, mengurangi beban administrasi, dan meningkatkan pengalaman pengguna.",
+    "expected_sources": [
+      "03_MANAJEMEN IDENTITAS DAN AKSES DALAM KEAMANAN SISTEM INFORMASI (PENDEKATAN LITERATURE REVIEW).pdf"
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "single_hop",
+    "question": "Berapa skor dan level kesiapan pengamanan teknologi PT Kano Teknologi Utama berdasarkan penilaian Indeks KAMI versi 5.0?",
+    "ground_truth": "Tingkat kesiapan pengamanan teknologi PT Kano Teknologi Utama berada pada level Cukup Baik dengan nilai 674, di mana hanya dua area yang sesuai standar ISO 27001 yakni tata kelola serta teknologi dan keamanan informasi.",
+    "expected_sources": [
+      "06_Evaluasi Keamanan Teknologi Informasi Menggunakan Indeks Keamanan Informasi 5.0 dan ISO-EIC 27001-20.pdf"
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "single_hop",
+    "question": "Berapa jumlah dan tingkat risiko keamanan informasi yang ditemukan pada aplikasi Simpel Desa di Kantor Desa Cingebul menggunakan ISO 27005:2019?",
+    "ground_truth": "Ditemukan 17 kemungkinan risiko keamanan informasi pada aplikasi Simpel Desa di Kantor Desa Cingebul, terdiri dari 1 ancaman tingkat tinggi (high, yaitu server down), 15 risiko tingkat sedang (medium), dan 1 risiko tingkat rendah (low).",
+    "expected_sources": [
+      "07_Analisis Risiko Keamanan Informasi Menggunakan ISO 27005-2019 pada Aplikasi Sistem Pelayanan Desa.pdf"
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "single_hop",
+    "question": "Aspek apa saja yang difokuskan pada indikator Confidentiality, Integrity, dan Availability dalam analisis Website Zahra Software menggunakan CIA Triad?",
+    "ground_truth": "Indikator confidentiality berfokus pada aspek block direct, integrity berfokus pada aspek filter data dan pengguna, serta availability berfokus pada aspek autentikasi; hasil analisis menunjukkan Zahra Software memenuhi standar indeks keamanan informasi.",
+    "expected_sources": [
+      "08_Analisa Keamanan Data melalui Website Zahra Software Menggunakan Metode Keamanan Informasi CIA Triad.pdf"
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "single_hop",
+    "question": "Port TCP terbuka apa saja yang ditemukan menggunakan Nmap/Zenmap pada Sistem Informasi Sekolah MTsN 8 Bantul, dan berapa nilai akurasi tool berdasarkan Naive Bayes?",
+    "ground_truth": "Pengujian dengan Nmap/Zenmap menemukan 3 port TCP terbuka yaitu port 135, 445, dan 808 (serta 8 port terbuka berfilter), dengan akurasi tool berdasarkan perhitungan Naive Bayes sebesar 72,72% yang melampaui ambang batas 70%.",
+    "expected_sources": [
+      "10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf"
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "single_hop",
+    "question": "Berapa jumlah kelemahan yang ditemukan pada Sistem Informasi Data Kependudukan melalui penetration testing dan tool apa yang berhasil menginjeksi data baru?",
+    "ground_truth": "Ditemukan 6 kelemahan yang terdiri dari 2 kelemahan level high dan 4 kelemahan level low. Simulasi serangan menggunakan Burp Suite berhasil menginjeksi data baru dengan mengganti username dan password terdaftar.",
+    "expected_sources": [
+      "13_Pengujian Keamanan Sistem Informasi Data Kependudukan Menggunakan Metode Pentetration Testing.pdf"
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "single_hop",
+    "question": "Bagaimana hasil peningkatan nilai rata-rata pre-test dan post-test literasi keamanan sistem informasi siswa SMK Brigjend Katamso II Marelan?",
+    "ground_truth": "Nilai rata-rata pemahaman peserta meningkat signifikan dari 46 pada pre-test menjadi 88 pada post-test setelah mengikuti sosialisasi, pelatihan, diskusi interaktif, dan simulasi keamanan digital.",
+    "expected_sources": [
+      "14_PENINGKATAN LITERASI KEAMANAN SISTEM INFORMASI BAGI SISWA SMK BRIGJEND KATAMSO II MARELAN DI ERA DIG.pdf"
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "single_hop",
+    "question": "Proses COBIT 2019 apa saja yang digunakan dalam audit SIM-RS RSUD Palembang BARI dan berapa level keamanan yang dicapai?",
+    "ground_truth": "Audit SIM-RS RSUD Palembang BARI menggunakan proses COBIT 2019 yaitu EDM03, APO12, APO13, APO14, dan DSS05, dan mencapai tingkat keamanan level 3 (Defined) dengan selisih gap 1 level di bawah target.",
+    "expected_sources": [
+      "17_Audit Keamanan Sistem Informasi Manajemen Rumah Sakit Dengan Framework COBIT 2019 Pada RSUD Palemban.pdf"
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "single_hop",
+    "question": "Berapa persentase pencapaian tingkat kapabilitas level 2 pada domain APO12, APO13, dan DSS05 di Universitas XYZ berdasarkan COBIT 2019?",
+    "ground_truth": "Pada tingkat kapabilitas 2 di Universitas XYZ, domain APO12 (mengelola risiko) mencapai 20% (partly), domain APO13 (pengendalian keamanan informasi) mencapai 28% (partly), dan domain DSS05 (layanan keamanan informasi) mencapai 69% (largely).",
+    "expected_sources": [
+      "19_Evaluasi Tingkat Kapabilitas Keamanan Sistem Informasi Menggunakan Kerangka Kerja Cobit 2019.pdf"
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "multi_hop",
+    "question": "Bandingkan hasil audit keamanan berbasis COBIT 2019 antara SIM-RS RSUD Palembang BARI dan Universitas XYZ dari sisi domain yang diaudit dan level kapabilitasnya.",
+    "ground_truth": "RSUD Palembang BARI diaudit menggunakan lima proses COBIT 2019 (EDM03, APO12, APO13, APO14, DSS05) dan mencapai level 3 (Defined) dengan gap 1 level dari target. Sementara itu, Universitas XYZ dievaluasi pada tiga domain (APO12, APO13, DSS05) dan masih berada di level kapabilitas 2 dengan pencapaian APO12 20%, APO13 28%, dan DSS05 69%.",
+    "expected_sources": [
+      "17_Audit Keamanan Sistem Informasi Manajemen Rumah Sakit Dengan Framework COBIT 2019 Pada RSUD Palemban.pdf",
+      "19_Evaluasi Tingkat Kapabilitas Keamanan Sistem Informasi Menggunakan Kerangka Kerja Cobit 2019.pdf"
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "multi_hop",
+    "question": "Bandingkan penerapan Indeks KAMI versi 5.0 dalam mengevaluasi keamanan informasi di PT Kano Teknologi Utama dan pada perguruan tinggi swasta di Kabupaten Banyuwangi.",
+    "ground_truth": "Kedua penelitian menggunakan Indeks KAMI versi 5.0 yang mengacu pada standar SNI ISO/IEC 27001 untuk menilai area seperti tata kelola, pengelolaan risiko, kerangka kerja, pengelolaan aset, dan teknologi keamanan. Pada PT Kano Teknologi Utama penilaian menghasilkan level Cukup Baik dengan skor 674, sedangkan di Kabupaten Banyuwangi Indeks KAMI 5.0 digunakan untuk membandingkan manajemen keamanan antara Perguruan Tinggi A dan Perguruan Tinggi B.",
+    "expected_sources": [
+      "04_ANALISIS KEAMANAN SISTEM INFORMASI PERGURUAN TINGGI BERBASIS INDEKS KAMI.pdf",
+      "06_Evaluasi Keamanan Teknologi Informasi Menggunakan Indeks Keamanan Informasi 5.0 dan ISO-EIC 27001-20.pdf"
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "multi_hop",
+    "question": "Bandingkan metode dan perangkat uji keamanan yang dipakai di Universitas Duta Bangsa Surakarta dan pada Sistem Informasi Sekolah MTsN 8 Bantul.",
+    "ground_truth": "Di Universitas Duta Bangsa Surakarta digunakan perangkat open source Sudomy untuk information gathering dan network mapping serta OWASP ZAP untuk vulnerability identification. Sementara pada MTsN 8 Bantul digunakan framework ISSAF dengan penetration test memakai Metasploit (Kali Linux), Wireshark, dan Nmap/Zenmap yang mendeteksi port terbuka 135, 445, dan 808.",
+    "expected_sources": [
+      "10_ANALISIS KEAMANAN JARINGAN SISTEM INFORMASI SEKOLAH MENGGUNAKAN PENETRATION TEST DAN ISSAF.pdf",
+      "18_Analisis Keamanan Sistem Informasi Menggunakan Sudomy dan OWASP ZAP di Universitas Duta Bangsa Sura.pdf"
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "multi_hop",
+    "question": "Apa kesamaan tantangan dan rekomendasi utama untuk melindungi keamanan data pada Sistem Informasi Akuntansi dan manajemen Bank Syariah?",
+    "ground_truth": "Keduanya menghadapi ancaman kejahatan siber, peretasan, dan kebocoran data yang dapat merusak integritas data keuangan, reputasi, dan kepercayaan pengguna/nasabah. Rekomendasi utamanya sama-sama menekankan peningkatan kesadaran dan pelatihan karyawan terkait keamanan data, kepatuhan terhadap regulasi, serta penguatan kontrol internal dan teknologi keamanan.",
+    "expected_sources": [
+      "02_Strategi Efektif Pengendalian Internal dalam Keamanan Sistem Informasi Akuntansi untuk Perlindungan.pdf",
+      "15_Tantangan dan Keamanan Teknologi Informasi pada Manajemen Bank Syariah.pdf"
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "multi_hop",
+    "question": "Bagaimana perbedaan fokus standar ISO/IEC 27001:2022 dan ISO 27005:2019 dalam jurnal tata kelola keamanan informasi dan analisis risiko pelayanan desa?",
+    "ground_truth": "ISO/IEC 27001:2022 berfokus pada tata kelola sistem manajemen keamanan informasi secara menyeluruh meliputi konteks organisasi, kepemimpinan, perencanaan, dukungan, operasi, evaluasi kinerja, dan perbaikan (studi kasus perusahaan ekspedisi di Jambi). Sedangkan ISO 27005:2019 berfokus secara spesifik pada penilaian dan penanganan risiko keamanan informasi serta kontrol rekomendasinya seperti pada aplikasi Simpel Desa Cingebul.",
+    "expected_sources": [
+      "05_Penerapan ISO-IEC 27001-2022 dalam Tata Kelola Keamanan Sistem Informasi- Evaluasi Proses dan Kendal.pdf",
+      "07_Analisis Risiko Keamanan Informasi Menggunakan ISO 27005-2019 pada Aplikasi Sistem Pelayanan Desa.pdf"
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "out_of_domain",
+    "question": "Bagaimana resep tradisional membuat rendang daging sapi khas Padang agar empuk?",
+    "ground_truth": "Informasi ini berada di luar domain dokumen jurnal keamanan informasi sehingga sistem harus menolak menjawab dan menyatakan informasi tidak ditemukan di dokumen.",
+    "expected_sources": []
+  },
+  {
+    "id": "Q17",
+    "category": "out_of_domain",
+    "question": "Siapa pemenang Piala Dunia FIFA tahun 2022 dan berapa skor adu penaltinya?",
+    "ground_truth": "Informasi ini berada di luar domain dokumen jurnal keamanan informasi sehingga sistem harus menolak menjawab dan menyatakan informasi tidak ditemukan di dokumen.",
+    "expected_sources": []
+  },
+  {
+    "id": "Q18",
+    "category": "out_of_domain",
+    "question": "Bagaimana cara merawat tanaman anggrek bulan agar cepat berbunga di iklim tropis?",
+    "ground_truth": "Informasi ini berada di luar domain dokumen jurnal keamanan informasi sehingga sistem harus menolak menjawab dan menyatakan informasi tidak ditemukan di dokumen.",
+    "expected_sources": []
+  },
+  {
+    "id": "Q19",
+    "category": "out_of_domain",
+    "question": "Berapa jarak rata-rata dari planet Bumi ke planet Mars dalam satuan kilometer?",
+    "ground_truth": "Informasi ini berada di luar domain dokumen jurnal keamanan informasi sehingga sistem harus menolak menjawab dan menyatakan informasi tidak ditemukan di dokumen.",
+    "expected_sources": []
+  },
+  {
+    "id": "Q20",
+    "category": "out_of_domain",
+    "question": "Apa gejala klinis dan dosis parasetamol untuk pasien demam berdarah dengue pada anak?",
+    "ground_truth": "Informasi ini berada di luar domain dokumen jurnal keamanan informasi sehingga sistem harus menolak menjawab dan menyatakan informasi tidak ditemukan di dokumen.",
+    "expected_sources": []
+  }
+]
